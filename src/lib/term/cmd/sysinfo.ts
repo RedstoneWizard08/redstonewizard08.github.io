@@ -26,7 +26,10 @@ const center = (lhs: string, rhs: string) =>
 println(mul("=", width));
 println();
 println(
-    center("System Resources", `\x1b[38;5;129m${new Date().toUTCString()}\x1b[0m`)
+    center(
+        "System Resources",
+        `\x1b[38;5;129m${new Date().toUTCString()}\x1b[0m`
+    )
 );
 println();
 
@@ -52,10 +55,12 @@ const categories = [
 ];
 
 for (const item of categories) {
-    println(center(
-        `\x1b[92m${item.count}\x1b[0m\x1b[38;5;${item.color}m ${item.name}\x1b[0m`,
-        `\x1b[37mlast updated ${formatDate(item.updated, "yyyy-MM-dd")}\x1b[0m`,
-    ));
+    println(
+        center(
+            `\x1b[92m${item.count}\x1b[0m\x1b[38;5;${item.color}m ${item.name}\x1b[0m`,
+            `\x1b[37mlast updated ${formatDate(item.updated, "yyyy-MM-dd")}\x1b[0m`
+        )
+    );
 }
 
 println();

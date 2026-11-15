@@ -518,11 +518,9 @@ export function fromJson(json: JsonTheme): Theme {
         const style: string | string[] = (json as any)[key];
         if (Array.isArray(style)) {
             (theme as any)[key] = style.reduce(
-                (
-                    previous: typeof chalk,
-                    current: string,
-                ) => (current === "plain" ? plain : (previous as any)[current]),
-                chalk,
+                (previous: typeof chalk, current: string) =>
+                    current === "plain" ? plain : (previous as any)[current],
+                chalk
             );
         } else {
             (theme as any)[key] = (chalk as any)[style];
@@ -536,10 +534,12 @@ export function fromJson(json: JsonTheme): Theme {
  */
 export function toJson(_theme: Theme): JsonTheme {
     const jsonTheme: any = {};
-    
+
     for (const key of Object.keys(jsonTheme)) {
-        const style: typeof Chalk & { _styles: string[] } = (jsonTheme as any)[key];
-        
+        const style: typeof Chalk & { _styles: string[] } = (jsonTheme as any)[
+            key
+        ];
+
         jsonTheme[key] = style._styles;
     }
 

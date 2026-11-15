@@ -19,21 +19,19 @@ const fmt = new Intl.DateTimeFormat("en-US", {
             yapfest. Read if you want!
         </p>
 
-        {
-            coll.toReversed().map((post) => (
-                <a
-                    class="space-below flex w-full flex-col items-start justify-center bg-slate-800 p-4 transition-all hover:bg-slate-700"
-                    href={`/blog/${post.id}`}
-                >
-                    <p class="text-emerald mb-2 text-lg font-bold">
-                        {post.data.title}
-                    </p>
-                    <p class="text-op-60 font-300 text-white">
-                        {fmt.format(post.data.date)} &bull; Written by{" "}
-                        {post.data.author}
-                    </p>
-                </a>
-            ))
-        }
+        {coll.toReversed().map((post) => (
+            <a
+                class="space-below flex w-full flex-col items-start justify-center bg-slate-800 p-4 transition-all hover:bg-slate-700"
+                href={`/blog/${post.id}`}
+            >
+                <p class="text-emerald mb-2 text-lg font-bold">
+                    {post.data.title}
+                </p>
+                <p class="text-op-60 font-300 text-white">
+                    {fmt.format(post.data.date)} &bull; Written by{" "}
+                    {post.data.author}
+                </p>
+            </a>
+        ))}
     </div>
 </Layout>

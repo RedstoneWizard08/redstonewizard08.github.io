@@ -29,8 +29,10 @@ export const unHtml = (key: string) =>
 export const arraysEqual = <T>(a: T[], b: T[]) =>
     a.length === b.length && a.every((element, index) => element === b[index]);
 
-export interface FixedLengthArray<T extends any, L extends number>
-    extends Array<T> {
+export interface FixedLengthArray<
+    T extends any,
+    L extends number,
+> extends Array<T> {
     0: T;
     length: L;
 }
@@ -45,4 +47,4 @@ export const inOrElse = <O, T extends O>(
     value: O | undefined | null,
     allowed: T[] | readonly T[],
     fallback: T
-): T => ((value && (allowed as O[]).includes(value)) ? (value as T) : fallback);
+): T => (value && (allowed as O[]).includes(value) ? (value as T) : fallback);

@@ -82,7 +82,7 @@ export const defaultFiles: DefaultFiles<string, string> = [
     ["/usr/bin/projects", projects],
 
     // Files
-    
+
     ["/etc/sudoers", "web-user\nroot"],
 ];
 

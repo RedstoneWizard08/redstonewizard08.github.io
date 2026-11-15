@@ -45,8 +45,5 @@ declare module "cli-highlight" {
      * @param code The code to highlight
      * @param options Optional options
      */
-    function highlight(
-        code: string,
-        options?: HighlightOptions,
-    ): string;
+    function highlight(code: string, options?: HighlightOptions): string;
 }

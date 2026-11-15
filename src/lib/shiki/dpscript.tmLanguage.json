@@ -36,39 +36,39 @@
             ]
         },
         "comments": {
-			"patterns": [
-				{
-					"comment": "line comments",
-					"name": "comment.line.double-slash.dpscript",
-					"match": "(//).*$",
-					"captures": {
-						"1": {
-							"name": "punctuation.definition.comment.dpscript"
-						}
-					}
-				}
-			]
-		},
-		"block-comments": {
-			"patterns": [
-				{
-					"comment": "empty block comments",
-					"name": "comment.block.dpscript",
-					"match": "/\\*\\*/"
-				},
-				{
-					"comment": "block comments",
-					"name": "comment.block.dpscript",
-					"begin": "/\\*(?!\\*)",
-					"end": "\\*/",
-					"patterns": [
-						{
-							"include": "#block-comments"
-						}
-					]
-				}
-			]
-		},
+            "patterns": [
+                {
+                    "comment": "line comments",
+                    "name": "comment.line.double-slash.dpscript",
+                    "match": "(//).*$",
+                    "captures": {
+                        "1": {
+                            "name": "punctuation.definition.comment.dpscript"
+                        }
+                    }
+                }
+            ]
+        },
+        "block-comments": {
+            "patterns": [
+                {
+                    "comment": "empty block comments",
+                    "name": "comment.block.dpscript",
+                    "match": "/\\*\\*/"
+                },
+                {
+                    "comment": "block comments",
+                    "name": "comment.block.dpscript",
+                    "begin": "/\\*(?!\\*)",
+                    "end": "\\*/",
+                    "patterns": [
+                        {
+                            "include": "#block-comments"
+                        }
+                    ]
+                }
+            ]
+        },
         "keywords": {
             "patterns": [
                 {
@@ -80,13 +80,13 @@
                     "match": "\\b(component|selector|c|entity|path|pos|nbt|store)\\s*:\\b"
                 },
                 {
-					"name": "keyword.operator.logical.dpscript",
-					"match": "(\\|\\||&&|!)"
-				},
+                    "name": "keyword.operator.logical.dpscript",
+                    "match": "(\\|\\||&&|!)"
+                },
                 {
-					"name": "keyword.operator.comparison.dpscript",
-					"match": "(=(=)?(?!>)|!=|<=|(?<!=)>=)"
-				}
+                    "name": "keyword.operator.comparison.dpscript",
+                    "match": "(=(=)?(?!>)|!=|<=|(?<!=)>=)"
+                }
             ]
         },
         "storage": {

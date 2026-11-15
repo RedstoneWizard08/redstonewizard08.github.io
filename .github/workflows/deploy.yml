@@ -9,17 +9,14 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v3
-            - run: corepack enable
-            - uses: actions/setup-node@v3
+
+            - uses: pnpm/setup@v3
               with:
-                  node-version: "22"
-            - uses: oven-sh/setup-bun@v2
-              with:
-                  bun-version: latest
-            - run: bun install
-            - run: |
-                  bun install
-                  bun run build
+                runtime: node@26
+                cache: true
+
+            - run: pnpm run build
+
             - name: Upload artifact
               uses: actions/upload-pages-artifact@v3
               with:

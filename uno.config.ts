@@ -17,7 +17,5 @@ export default defineConfig({
         presetWebFonts(),
     ],
 
-    transformers: [
-        transformerDirectives(),
-    ],
+    transformers: [transformerDirectives()],
 });

@@ -61,7 +61,7 @@ pub fn say_hi() {
 init {
     const txt: NBT = component: "Hello, world!" + nbt: { color: "green" };
     let data = sqrt(100);
-    
+
     const base: NBT = component: "The square root of 100 is: ";
     let msg = [base, data];
 

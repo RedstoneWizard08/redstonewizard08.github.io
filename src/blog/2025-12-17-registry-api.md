@@ -20,7 +20,7 @@ All of these factors combined with the fact that I wanted to simplify the way we
 
 ### How... do you even do this?
 
-Well, that's a great question! How *do* you make an entire registration API from scratch that works on multiple modloaders and requires minimal action from the user to do anything they want with a nice DSL? (Take a deep breath, you've earned it.)
+Well, that's a great question! How _do_ you make an entire registration API from scratch that works on multiple modloaders and requires minimal action from the user to do anything they want with a nice DSL? (Take a deep breath, you've earned it.)
 
 The short answer is: you don't.
 
@@ -204,7 +204,7 @@ open class BrokenReg(val modId: String) {
     private val registrationQueue = mutableListOf<BuiltObject<*, *, *>>()
 ```
 
-*Hey, look, it's our queue!*
+_Hey, look, it's our queue!_
 
 ### "Lazy" Initialization
 
@@ -272,6 +272,7 @@ inline fun <reified T : Annotation> forceInitializeClasses(
     classLoader: ClassLoader = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).callerClass.classLoader
 ) = ForceClassInitializer(classLoader, T::class).run()
 ```
+
 </details>
 
 It's just a tiny annotation that you put on a class, and then it's forced to be initialized at runtime. Cool, right?
@@ -284,7 +285,7 @@ Our `AbstractBuilder` class handles most of the initial stuff, like adding stuff
 
 It's up to the inheritors to implement the actual logic for stuff.
 
-Our builders use public fields to contain data, instead of private fields with getters and setters. This is only practical because our system is *callback-based*, instead of Registrate's builder-oriented design. In Java with our system, you can specify a callback to get the same result. Let's take some test code as an example.
+Our builders use public fields to contain data, instead of private fields with getters and setters. This is only practical because our system is _callback-based_, instead of Registrate's builder-oriented design. In Java with our system, you can specify a callback to get the same result. Let's take some test code as an example.
 
 ```java
 // [!code word:defaultBlock] defaultBlock is just an alias for `block(id, Block::new)`
@@ -367,7 +368,7 @@ override fun onRegistered(entry: EntityEntry<T>) {
 
 Did you notice that double lambda? The double callback? Ugly, right? Well, it's about to get much worse.
 
-That's all pretty tame compared to the monster of nesting and checks I had to do in order to make a field for the renderer even remotely possible. This can be classified as a *true* hack. Viewer discretion is advised.
+That's all pretty tame compared to the monster of nesting and checks I had to do in order to make a field for the renderer even remotely possible. This can be classified as a _true_ hack. Viewer discretion is advised.
 
 <details>
 <summary>Warning: Cursed</summary>
@@ -398,6 +399,7 @@ var renderer: (() -> (EntityRendererProvider.Context) -> EntityRenderer<T>)?
         }
     }
 ```
+
 </details>
 
 Cursed, right? I warned you. But, in the end, this allows for some very nice registration of things.
@@ -435,7 +437,7 @@ Our registry API also supports items, advancements, jukebox songs, sounds, creat
 
 It's also fully extensible and fully documented, so hopefully it shouldn't be too much of a pain to extend it if it's missing a feature.
 
-Oh, and did I mention that it works on both Forge *and* Fabric? I'd call that a win.
+Oh, and did I mention that it works on both Forge _and_ Fabric? I'd call that a win.
 
 ### Wrapping Up
 
@@ -456,6 +458,7 @@ But anyway, that's all for me. Thanks for reading, see you soon! :)
 <br />
 
 ---
+
 <br />
 
 [^1]: Yes, I am aware that iThundxr forked Registrate and ported it to Fabric. This does not, however, allow it to be used nicely in common code - model generators are still loader-specific, so defining your own models had to be done in loader-specific code, making the common part not very useful.

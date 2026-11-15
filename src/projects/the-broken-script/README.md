@@ -12,15 +12,12 @@ find. The ARG tells the story of what happened in the mod's deep lore, and why.
 
 ## Reach
 
-Currently, it is sitting at over **2 million downloads** on both Modrinth and
-CurseForge, and has a large and dedicated community figuring out its secrets and
-story.
+Currently, it is sitting at over **4 million downloads** on Modrinth, and has a
+large and dedicated community figuring out its secrets and story.
 
 ## Downloads
 
 - **Modrinth**: https://modrinth.com/mod/the-broken-script
-- **CurseForge**:
-  https://www.curseforge.com/minecraft/mc-mods/the-broken-script-official
 
 ## Authorship
 

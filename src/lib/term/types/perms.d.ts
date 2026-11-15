@@ -1,6 +1,6 @@
 declare module "$$/system/permissions" {
     import type { VFSEntry } from "$$/system/vfs";
-    
+
     export interface TargetPermissions {
         read: boolean;
         write: boolean;

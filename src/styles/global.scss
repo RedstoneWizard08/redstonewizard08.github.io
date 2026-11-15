@@ -38,7 +38,7 @@ body {
     h5 {
         font-weight: bold;
         margin-left: 0;
-        
+
         --at-apply: text-red;
 
         &:not(:last-child) {
@@ -140,7 +140,7 @@ body {
         &:not(:last-child) {
             --at-apply: mb-4;
         }
-        
+
         summary {
             --at-apply: bg-slate-700 hover:bg-slate-800 p-2 px-4 cursor-pointer
                 w-fit transition-all;
@@ -180,7 +180,7 @@ body {
     }
 
     [data-callout] {
-        &[data-callout-type=note] {
+        &[data-callout-type="note"] {
             --at-apply: bg-blue bg-op-20 p-4 my-4;
 
             [data-callout-title]::before {

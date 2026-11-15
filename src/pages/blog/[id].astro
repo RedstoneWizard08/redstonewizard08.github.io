@@ -24,9 +24,7 @@ const date = fmt.format(post.data.date);
 ---
 
 <Layout title={post.data.title}>
-    <div
-        class="sticky top-5 m-8 mb-4 w-[calc(100%_-_4rem)] space-y-4 bg-slate-800 p-4 lg:mr-4 lg:mb-8 lg:w-110"
-    >
+    <div class="lg:sticky top-5 m-4 lg:m-8 mb-4 w-[calc(100%_-_2rem)] lg:w-[calc(100%_-_4rem)] space-y-4 bg-slate-800 p-4 lg:mr-4 lg:mb-8 lg:w-110">
         <p class="text-emerald my-0 mb-4 py-0 text-lg font-bold">
             {post.data.title}
         </p>
@@ -45,37 +43,35 @@ const date = fmt.format(post.data.date);
         <hr class="b-white b-op-15 my-4 w-full" />
 
         <div class="flex flex-col">
-            {
-                head.map((it) => {
-                    const depth = it.depth - min;
-                    const left = {
-                        0: "ml-0",
-                        1: "ml-4",
-                        2: "ml-8",
-                        3: "ml-12",
-                        4: "ml-16",
-                        5: "ml-20",
-                        6: "ml-24",
-                    }[depth];
+            {head.map((it) => {
+                const depth = it.depth - min;
 
-                    return (
-                        <>
-                            <a
-                                href={`#${it.link}`}
-                                class={`${left} text-op-50 cursor-pointer text-white hover:underline`}
-                            >
-                                {it.text}
-                            </a>
-                        </>
-                    );
-                })
-            }
+                const left = {
+                    0: "ml-0",
+                    1: "ml-4",
+                    2: "ml-8",
+                    3: "ml-12",
+                    4: "ml-16",
+                    5: "ml-20",
+                    6: "ml-24",
+                }[depth];
+
+                return (
+                    <>
+                        <a
+                            href={`#${it.link}`}
+                            class={`${left} text-op-50 cursor-pointer text-white hover:underline toc`}
+                            data-toc
+                        >
+                            {it.text}
+                        </a>
+                    </>
+                );
+            })}
         </div>
     </div>
 
-    <div
-        class="markdown-content m-8 mt-4 w-full max-w-full bg-slate-900 p-6 break-words lg:mt-8 lg:ml-4 lg:w-[calc(100%_-_28rem)]"
-    >
+    <article class="markdown-content m-8 mt-4 w-full max-w-full bg-slate-900 p-6 break-words lg:mt-8 ml-0 lg:ml-4 lg:w-[calc(100%_-_28rem)]">
         <Fragment set:html={content} />
 
         <div class="giscus">
@@ -95,7 +91,52 @@ const date = fmt.format(post.data.date);
                 data-lang="en"
                 data-loading="lazy"
                 crossorigin="anonymous"
-                async></script>
+                async
+            ></script>
         </div>
-    </div>
+    </article>
 </Layout>
+
+<style>
+    .toc.active {
+        @apply text-op-100;
+    }
+</style>
+
+<script>
+    const initTocWatcher = () => {
+        const links =
+            document.querySelectorAll<HTMLAnchorElement>("a[data-toc]");
+
+        const headings = document.querySelectorAll(
+            "article h1[id], article h2[id], article h3[id], article h4[id], article h5[id]"
+        );
+
+        if (links.length <= 0 || headings.length <= 0) return;
+
+        const observer = new IntersectionObserver(
+            (ents) => {
+                ents.forEach((ent) => {
+                    if (ent.isIntersecting) {
+                        const id = ent.target.id;
+
+                        links.forEach((it) => {
+                            it.classList.toggle(
+                                "active",
+                                it.getAttribute("href") == "#" + id
+                            );
+                        });
+                    }
+                });
+            },
+            {
+                rootMargin: "0px 0px -80% 0px",
+                threshold: 0,
+            }
+        );
+
+        headings.forEach((it) => observer.observe(it));
+    };
+
+    document.addEventListener("astro:page-load", initTocWatcher);
+</script>

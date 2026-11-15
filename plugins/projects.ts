@@ -31,15 +31,12 @@ const loadProjects = async () => {
             watches.push(path.join(entryPath, "README.md"));
 
             const manifest: ProjectInfo = JSON.parse(
-                await fs.readFile(
-                    path.join(entryPath, "project.json"),
-                    "utf-8",
-                ),
+                await fs.readFile(path.join(entryPath, "project.json"), "utf-8")
             );
 
             manifest.readme = await fs.readFile(
                 path.join(entryPath, "README.md"),
-                "utf-8",
+                "utf-8"
             );
 
             projects[manifest.id] = manifest;
@@ -49,9 +46,7 @@ const loadProjects = async () => {
     return [projects, watches] as const;
 };
 
-const projectsLoaderVite = (
-    cgDir: URL,
-): VitePlugin => {
+const projectsLoaderVite = (cgDir: URL): VitePlugin => {
     const file = fileURLToPath(new URL("projects.ts", cgDir));
 
     return {
@@ -82,10 +77,9 @@ export const projectsLoader = (): AstroIntegration => {
             async "astro:config:setup"(options) {
                 const [projects, watches] = await loadProjects();
 
-                const namesRaw = Object.keys(projects).map((it) => `"${it}"`)
-                    .join(
-                        " | ",
-                    );
+                const namesRaw = Object.keys(projects)
+                    .map((it) => `"${it}"`)
+                    .join(" | ");
 
                 const names = namesRaw == "" ? "never" : namesRaw;
 
@@ -96,9 +90,9 @@ export const projectsLoader = (): AstroIntegration => {
                     "export type Projects = Record<ProjectName, ProjectInfo>;",
                 ].join("\n");
 
-                projectsGen = `export const projects = ${
-                    JSON.stringify(projects)
-                };`;
+                projectsGen = `export const projects = ${JSON.stringify(
+                    projects
+                )};`;
 
                 const cgDir = options.createCodegenDir();
 
@@ -118,10 +112,10 @@ export const projectsLoader = (): AstroIntegration => {
             "astro:config:done"(options) {
                 options.injectTypes({
                     filename: "projects.d.ts",
-                    content: `declare module "virtual:projects" {\n${
-                        types.split("\n").map((it) => ("    " + it).trimEnd())
-                            .join("\n")
-                    }\n    const projects: Projects;\n}`,
+                    content: `declare module "virtual:projects" {\n${types
+                        .split("\n")
+                        .map((it) => ("    " + it).trimEnd())
+                        .join("\n")}\n    const projects: Projects;\n}`,
                 });
             },
         },

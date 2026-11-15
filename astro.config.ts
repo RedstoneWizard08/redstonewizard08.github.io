@@ -10,9 +10,11 @@ import svelte from "@astrojs/svelte";
 import wasm from "vite-plugin-wasm";
 import projectsLoader from "./plugins/projects.ts";
 import { shikiTransformers } from "./src/lib/shiki-config.ts";
-import { remarkCallout } from "@r4ai/remark-callout";
-import rehypeExternalLinks from "rehype-external-links";
 import playformCompress from "@playform/compress";
+import callouts from "satteri-callouts";
+import { satteri } from "@astrojs/markdown-satteri";
+// import { remarkCallout } from "@r4ai/remark-callout";
+// import rehypeExternalLinks from "rehype-external-links";
 
 // @ts-expect-error - Just making TS shut up about the default export.
 wasm.default ??= wasm;
@@ -39,7 +41,7 @@ export default defineConfig({
     ],
 
     vite: {
-        plugins: [wasm.default()],
+        plugins: [wasm()],
 
         build: {
             minify: "terser",
@@ -66,16 +68,13 @@ export default defineConfig({
         css: {
             preprocessorOptions: {
                 scss: {
-                    api: "modern-compiler",
+                    // api: "modern-compiler",
                 },
             },
         },
 
         optimizeDeps: {
-            exclude: [
-                "@swc/wasm-web",
-                "@wasmer/sdk",
-            ],
+            exclude: ["@swc/wasm-web", "@wasmer/sdk"],
         },
     },
 
@@ -84,11 +83,21 @@ export default defineConfig({
     },
 
     markdown: {
-        remarkPlugins: [remarkCallout],
+        processor: satteri({
+            features: { gfm: true },
+            hastPlugins: [callouts() as any],
+        }),
 
-        rehypePlugins: [[rehypeExternalLinks, {
-            target: "_blank",
-        }]],
+        // remarkPlugins: [remarkCallout],
+
+        // rehypePlugins: [
+        //     [
+        //         rehypeExternalLinks,
+        //         {
+        //             target: "_blank",
+        //         },
+        //     ],
+        // ],
 
         shikiConfig: {
             transformers: shikiTransformers(),

@@ -1,45 +1,55 @@
 import hljs from "highlight.js";
 import * as parse5 from "parse5";
-import { adapter as htmlparser2Adapter, type Htmlparser2TreeAdapterMap } from "parse5-htmlparser2-tree-adapter";
+import {
+    adapter as htmlparser2Adapter,
+    type Htmlparser2TreeAdapterMap,
+} from "parse5-htmlparser2-tree-adapter";
 import * as domhandler from "domhandler";
 import { DEFAULT_THEME, plain, type Theme } from "./theme";
 
 function colorizeNode(
     node: domhandler.ChildNode,
     theme: Theme = {},
-    context?: string,
+    context?: string
 ): string {
     switch (node.type) {
         case "text": {
             const text = (node as domhandler.Text).data;
+
             if (context === undefined) {
                 return (theme.default || DEFAULT_THEME.default || plain)(text);
             }
+
             return text;
         }
+
         case "tag": {
             const hljsClass = /hljs-(\w+)/.exec(
-                (node as domhandler.Element).attribs.class,
+                (node as domhandler.Element).attribs.class
             );
-            
+
             if (hljsClass) {
                 const token = hljsClass[1];
-                
+
                 const nodeData = (node as domhandler.Element).childNodes
                     .map((node) => colorizeNode(node, theme, token))
                     .join("");
 
-                return ((theme as any)[token] ||
-                    (DEFAULT_THEME as any)[token] || plain)(nodeData);
+                return (
+                    (theme as any)[token] ||
+                    (DEFAULT_THEME as any)[token] ||
+                    plain
+                )(nodeData);
             }
 
             // Return the data itself when the class name isn't prefixed with a highlight.js token prefix.
             // This is common in instances of sublanguages (JSX, Markdown Code Blocks, etc.)
-            return (node as domhandler.Element).childNodes.map((node) =>
-                colorizeNode(node, theme)
-            ).join("");
+            return (node as domhandler.Element).childNodes
+                .map((node) => colorizeNode(node, theme))
+                .join("");
         }
     }
+
     throw new Error("Invalid node type " + node.type);
 }
 
@@ -48,9 +58,9 @@ function colorize(code: string, theme: Theme = {}): string {
         treeAdapter: htmlparser2Adapter,
     });
 
-    return fragment.childNodes.map((node) => colorizeNode(node, theme)).join(
-        "",
-    );
+    return fragment.childNodes
+        .map((node) => colorizeNode(node, theme))
+        .join("");
 }
 
 /**
@@ -99,18 +109,19 @@ export interface HighlightOptions {
  */
 export function highlight(
     code: string,
-    options: HighlightOptions = {},
+    options: HighlightOptions = {}
 ): string {
     let html: string;
+
     if (options.language) {
-        html =
-            hljs.highlight(code, {
-                language: options.language,
-                ignoreIllegals: options.ignoreIllegals,
-            }).value;
+        html = hljs.highlight(code, {
+            language: options.language,
+            ignoreIllegals: options.ignoreIllegals,
+        }).value;
     } else {
         html = hljs.highlightAuto(code, options.languageSubset).value;
     }
+
     return colorize(html, options.theme);
 }
 

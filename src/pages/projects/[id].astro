@@ -54,32 +54,28 @@ const mapAuthors = (authors: Author[]) => {
 ---
 
 <Layout title={project.name} description={createDesc(project)}>
-    <div
-        class="m-8 mb-4 w-[calc(100%_-_4rem)] space-y-4 bg-slate-800 p-4 lg:mr-4 lg:mb-8 lg:w-110 sticky top-5"
-    >
+    <div class="sticky top-5 m-8 mb-4 w-[calc(100%_-_4rem)] space-y-4 bg-slate-800 p-4 lg:mr-4 lg:mb-8 lg:w-110">
         <p class="text-orange my-0 py-0 text-xl">{project.name}</p>
 
         <hr class="b-white b-op-15 my-4 w-full" />
         <p class="text-op-50 mb-2 text-lg text-white">Authors</p>
 
-        {
-            mapAuthors(project.authors).map((it) =>
-                it.type == "label" ? (
-                    <>
-                        <hr class="b-white b-op-15 my-4 w-full" />
-                        <p class="text-op-50 mb-2 text-white">{it.value}</p>
-                    </>
-                ) : (
-                    <>
-                        <p
-                            class={`ml-8 ${it.value == "RedstoneWizard08" ? "text-yellow" : ""}`}
-                        >
-                            {it.value}
-                        </p>
-                    </>
-                )
+        {mapAuthors(project.authors).map((it) =>
+            it.type == "label" ? (
+                <>
+                    <hr class="b-white b-op-15 my-4 w-full" />
+                    <p class="text-op-50 mb-2 text-white">{it.value}</p>
+                </>
+            ) : (
+                <>
+                    <p
+                        class={`ml-8 ${it.value == "RedstoneWizard08" ? "text-yellow" : ""}`}
+                    >
+                        {it.value}
+                    </p>
+                </>
             )
-        }
+        )}
 
         <hr class="b-white b-op-15 my-4 w-full" />
 
@@ -91,18 +87,16 @@ const mapAuthors = (authors: Author[]) => {
         />
 
         <div>
-            {
-                project.skills.map((id) => (
-                    <Chip
-                        class="m-2"
-                        href="/skills"
-                        icon={skills[id].icon}
-                        label={skills[id].name}
-                        color="bg-cyan-600"
-                        hoverColor="bg-cyan-400"
-                    />
-                ))
-            }
+            {project.skills.map((id) => (
+                <Chip
+                    class="m-2"
+                    href="/skills"
+                    icon={skills[id].icon}
+                    label={skills[id].name}
+                    color="bg-cyan-600"
+                    hoverColor="bg-cyan-400"
+                />
+            ))}
         </div>
     </div>
 

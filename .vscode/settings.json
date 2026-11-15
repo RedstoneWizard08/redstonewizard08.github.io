@@ -10,8 +10,10 @@
         "*.scss": "scss",
         "*.md": "markdown"
     },
-    "deno.enable": true,
+    "deno.enable": false,
     "svelte.enable-ts-plugin": false,
     "svelte.ask-to-enable-ts-plugin": false,
-    "markdownlint.severityForWarning": "Ignore"
+    "markdownlint.severityForWarning": "Ignore",
+    "js/ts.experimental.useTsgo": true,
+    "js/ts.tsdk.path": "./node_modules/tsrs/tsdk"
 }
